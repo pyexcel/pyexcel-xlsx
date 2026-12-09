@@ -168,12 +168,10 @@ class XLSXBook(IReader):
             read_only=read_only_flag,
         )
         self.content_array = []
-        for sheet_name, sheet in zip(
-            self.xlsx_book.sheetnames, self.xlsx_book
-        ):
-            if self.skip_hidden_sheets and sheet.sheet_state == "hidden":
+        for sheet in self.xlsx_book.worksheets:
+            if self.skip_hidden_sheets and sheet.sheet_state != "visible":
                 continue
-            self.content_array.append(NamedContent(sheet_name, sheet))
+            self.content_array.append(NamedContent(sheet.title, sheet))
 
 
 class XLSXBookInContent(XLSXBook):
