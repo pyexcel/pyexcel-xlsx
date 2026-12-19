@@ -1,4 +1,7 @@
 import os
+from io import BytesIO
+
+from openpyxl import Workbook
 
 from pyexcel_xlsx import get_data
 from pyexcel_xlsx.xlsxr import MergedCell
@@ -106,3 +109,21 @@ def test_merged_cell_class():
 
 def get_fixture(file_name):
     return os.path.join("tests", "fixtures", file_name)
+
+
+def test_merged_zero_and_false_keep_their_types():
+    stream = BytesIO()
+    book = Workbook()
+    sheet = book.active
+    sheet.merge_cells("A1:B2")
+    sheet.merge_cells("C1:D2")
+    sheet["A1"] = 0
+    sheet["C1"] = False
+    book.save(stream)
+    stream.seek(0)
+
+    data = get_data(stream, detect_merged_cells=True, library="pyexcel-xlsx")
+    rows = data[sheet.title]
+    eq_(rows, [[0, 0, False, False], [0, 0, False, False]])
+    for row in rows:
+        assert row[2] is False and row[3] is False
