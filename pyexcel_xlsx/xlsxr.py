@@ -116,7 +116,7 @@ class SlowSheet(FastSheet):
         if self.__merged_cells:
             merged_cell = self.__merged_cells.get("%s-%s" % (row, column))
             if merged_cell:
-                if merged_cell.value:
+                if merged_cell.value is not None:
                     ret = merged_cell.value
                 else:
                     merged_cell.value = value
