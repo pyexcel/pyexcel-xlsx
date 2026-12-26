@@ -1,10 +1,11 @@
 
 
-5 contributors
+6 contributors
 ================================================================================
 
 In alphabetical order:
 
+* `Alex <https://github.com/ac1982>`_
 * `Benoit Pierre <https://github.com/benoit-pierre>`_
 * `Chun-Sheng, Li <https://github.com/peter279k>`_
 * `Craig Anderson <https://github.com/craiga>`_
