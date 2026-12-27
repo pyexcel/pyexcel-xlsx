@@ -1,10 +1,21 @@
 import os
+from io import BytesIO
 from unittest import TestCase
 
 from pyexcel_xlsx import get_data
 from pyexcel_xlsx.xlsxw import XLSXWriter as Writer
 
 from . import base
+
+
+def test_lowercase_sheet_name():
+    stream = BytesIO()
+    writer = Writer(stream, "xlsx")
+    writer.write({"sheet": [[42]]})
+    writer.close()
+
+    stream.seek(0)
+    assert get_data(stream) == {"sheet": [[42]]}
 
 
 class TestNativeXLSXWriter(TestCase):

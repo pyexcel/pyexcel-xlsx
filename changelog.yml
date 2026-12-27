@@ -4,6 +4,7 @@ releases:
 - changes:
   - action: Fixed
     details:
+    - Preserve worksheet names that differ only in case from the default title.
     - "`#41`: skip every column in a hidden column group"
     - '`#59`: honor disabled hidden-cell filtering during merged-cell detection'
   version: unreleased
