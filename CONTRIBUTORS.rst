@@ -1,6 +1,6 @@
 
 
-6 contributors
+7 contributors
 ================================================================================
 
 In alphabetical order:
@@ -10,4 +10,5 @@ In alphabetical order:
 * `Chun-Sheng, Li <https://github.com/peter279k>`_
 * `Craig Anderson <https://github.com/craiga>`_
 * `John Vandenberg <https://github.com/jayvdb>`_
+* `Mrunmayee Daware <https://github.com/Mrun25>`_
 * `Stephen J. Fuhry <https://github.com/fuhrysteve>`_

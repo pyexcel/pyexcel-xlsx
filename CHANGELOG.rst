@@ -1,13 +1,17 @@
 Change log
 ================================================================================
 
-0.7.0 - 10.05.2025
+0.6.2 - 27.12.2026
 --------------------------------------------------------------------------------
 
 **Updated**
 
 #. `#56 <https://github.com/pyexcel/pyexcel-xlsx/issues/56>`_: to add a csv file
    as sheet to a xlsx file
+#. Preserve lowercase worksheet names that match the default title - `#63
+   <https://github.com/pyexcel/pyexcel-xlsx/issues/63>`_
+#. Honor disabled hidden-cell filtering during merged-cell detection - `#59
+   <https://github.com/pyexcel/pyexcel-xlsx/issues/59>`_
 
 0.6.1 - 10.11.2024
 --------------------------------------------------------------------------------
