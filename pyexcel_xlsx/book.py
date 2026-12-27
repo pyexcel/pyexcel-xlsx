@@ -38,9 +38,12 @@ class Book(object):
         self.xlsx_book.close()
 
     def __getitem__(self, key):
-        if key not in self.xlsx_book.sheetnames:
-            self.xlsx_book.create_sheet(key)
-        return Sheet(self.xlsx_book[key])
+        # Excel sheet titles are case-insensitive, but openpyxl lookup is not.
+        lookup = key.lower()
+        for title in self.xlsx_book.sheetnames:
+            if title.lower() == lookup:
+                return Sheet(self.xlsx_book[title])
+        return Sheet(self.xlsx_book.create_sheet(key))
 
     def __delitem__(self, other):
         self.xlsx_book.remove(self.xlsx_book[other])

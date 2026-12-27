@@ -1,5 +1,6 @@
 import os
 
+from openpyxl import Workbook, load_workbook
 from pyexcel_xlsx import get_data
 from pyexcel_xlsx.book import Book
 
@@ -44,3 +45,26 @@ def test_create_append_new_data():
     data = get_data(test_file)
     eq_(data["alien"], [[1, 2, 3], [3, 4, 5]])
     os.unlink(test_file)
+
+
+def test_existing_sheet_lookup_ignores_title_case(tmp_path):
+    path = tmp_path / "sales.xlsx"
+    original = Workbook()
+    original.active.title = "Sales"
+    original.active["A1"] = 7
+    original.save(path)
+    original.close()
+    book = Book(path)
+    try:
+        sheet = book["sales"]
+        assert sheet["A1"].value == 7
+        sheet["B1"] = 11
+        book.save(path)
+    finally:
+        book.close()
+    result = load_workbook(path)
+    try:
+        assert result.sheetnames == ["Sales"]
+        assert result["Sales"]["B1"].value == 11
+    finally:
+        result.close()
