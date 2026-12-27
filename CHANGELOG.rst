@@ -8,6 +8,8 @@ unreleased -
 
 #. `#41 <https://github.com/pyexcel/pyexcel-xlsx/issues/41>`_: skip every column
    in a hidden column group
+#. `#59 <https://github.com/pyexcel/pyexcel-xlsx/issues/59>`_: honor disabled
+   hidden-cell filtering during merged-cell detection
 
 0.7.0 - 10.05.2025
 --------------------------------------------------------------------------------
