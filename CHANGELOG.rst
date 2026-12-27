@@ -1,7 +1,7 @@
 Change log
 ================================================================================
 
-unreleased - 
+0.6.2 - 27.12.2026
 --------------------------------------------------------------------------------
 
 **Fixed**
@@ -11,12 +11,6 @@ unreleased -
    in a hidden column group
 #. `#59 <https://github.com/pyexcel/pyexcel-xlsx/issues/59>`_: honor disabled
    hidden-cell filtering during merged-cell detection
-
-0.7.0 - 10.05.2025
---------------------------------------------------------------------------------
-
-**Updated**
-
 #. `#56 <https://github.com/pyexcel/pyexcel-xlsx/issues/56>`_: to add a csv file
    as sheet to a xlsx file
 
