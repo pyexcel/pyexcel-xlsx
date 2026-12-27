@@ -1,12 +1,14 @@
 
 
-5 contributors
+7 contributors
 ================================================================================
 
 In alphabetical order:
 
+* `Alex <https://github.com/ac1982>`_
 * `Benoit Pierre <https://github.com/benoit-pierre>`_
 * `Chun-Sheng, Li <https://github.com/peter279k>`_
 * `Craig Anderson <https://github.com/craiga>`_
 * `John Vandenberg <https://github.com/jayvdb>`_
+* `Mrunmayee Daware <https://github.com/Mrun25>`_
 * `Stephen J. Fuhry <https://github.com/fuhrysteve>`_

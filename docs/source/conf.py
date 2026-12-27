@@ -23,10 +23,10 @@ DESCRIPTION = (
 # -- Project information -----------------------------------------------------
 
 project = 'pyexcel-xlsx'
-copyright = '2015-2022 Onni Software Ltd.'
+copyright = '2015-2025 Onni Software Ltd.'
 author = 'C.W.'
 # The short X.Y version
-version = '0.6.1'
+version = '0.6.2'
 # The full version, including alpha/beta/rc tags
 release = '0.6.1'
 

@@ -1,6 +1,19 @@
 Change log
 ================================================================================
 
+0.6.2 - 27.12.2026
+--------------------------------------------------------------------------------
+
+**Fixed**
+
+#. Preserve worksheet names that differ only in case from the default title.
+#. `#41 <https://github.com/pyexcel/pyexcel-xlsx/issues/41>`_: skip every column
+   in a hidden column group
+#. `#59 <https://github.com/pyexcel/pyexcel-xlsx/issues/59>`_: honor disabled
+   hidden-cell filtering during merged-cell detection
+#. `#56 <https://github.com/pyexcel/pyexcel-xlsx/issues/56>`_: to add a csv file
+   as sheet to a xlsx file
+
 0.6.1 - 10.11.2024
 --------------------------------------------------------------------------------
 

@@ -1,11 +1,24 @@
 import os
+from io import BytesIO
+from unittest import TestCase
 
-from base import PyexcelWriterBase, PyexcelHatWriterBase
 from pyexcel_xlsx import get_data
 from pyexcel_xlsx.xlsxw import XLSXWriter as Writer
 
+from . import base
 
-class TestNativeXLSXWriter:
+
+def test_lowercase_sheet_name():
+    stream = BytesIO()
+    writer = Writer(stream, "xlsx")
+    writer.write({"sheet": [[42]]})
+    writer.close()
+
+    stream.seek(0)
+    assert get_data(stream) == {"sheet": [[42]]}
+
+
+class TestNativeXLSXWriter(TestCase):
     def test_write_book(self):
         self.content = {
             "Sheet1": [[1, 1, 1, 1], [2, 2, 2, 2], [3, 3, 3, 3]],
@@ -26,7 +39,7 @@ class TestNativeXLSXWriter:
             os.unlink(self.testfile)
 
 
-class TestxlsxnCSVWriter(PyexcelWriterBase):
+class TestxlsxnCSVWriter(base.PyexcelWriterBase):
     def setUp(self):
         self.testfile = "test.xlsx"
         self.testfile2 = "test.csv"
@@ -38,7 +51,7 @@ class TestxlsxnCSVWriter(PyexcelWriterBase):
             os.unlink(self.testfile2)
 
 
-class TestxlsxHatWriter(PyexcelHatWriterBase):
+class TestxlsxHatWriter(base.PyexcelHatWriterBase):
     def setUp(self):
         self.testfile = "test.xlsx"
 
