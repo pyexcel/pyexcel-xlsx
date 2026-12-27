@@ -4,6 +4,7 @@ releases:
 - changes:
   - action: Fixed
     details:
+    - Preserve worksheet names that differ only in case from the default title.
     - "`#41`: skip every column in a hidden column group"
   version: unreleased
 - changes:

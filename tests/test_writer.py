@@ -8,6 +8,14 @@ from . import base
 
 
 class TestNativeXLSXWriter(TestCase):
+    def test_lowercase_sheet_name(self):
+        self.testfile = "lowercase.xlsx"
+        writer = Writer(self.testfile, "xlsx")
+        writer.write({"sheet": [[42]]})
+        writer.close()
+
+        assert get_data(self.testfile) == {"sheet": [[42]]}
+
     def test_write_book(self):
         self.content = {
             "Sheet1": [[1, 1, 1, 1], [2, 2, 2, 2], [3, 3, 3, 3]],
