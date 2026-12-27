@@ -6,6 +6,7 @@ unreleased -
 
 **Fixed**
 
+#. Preserve worksheet names that differ only in case from the default title.
 #. `#41 <https://github.com/pyexcel/pyexcel-xlsx/issues/41>`_: skip every column
    in a hidden column group
 #. `#59 <https://github.com/pyexcel/pyexcel-xlsx/issues/59>`_: honor disabled
