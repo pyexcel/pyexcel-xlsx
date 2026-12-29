@@ -90,6 +90,27 @@ def test_hidden_group_with_merged_cells():
     eq_(result["Sheet"], [["visible", "last"], []])
 
 
+def test_hidden_groups_are_not_rescanned_for_each_row():
+    sheet = Workbook().active
+    sheet.append([1, 2, 3, 4, 5])
+    sheet.append([6, 7, 8, 9, 10])
+    dimensions = sheet.column_dimensions
+    dimensions.group("B", "D", hidden=True)
+    dimensions["C"].hidden = False
+
+    with patch.object(dimensions, "values", wraps=dimensions.values) as scans:
+        reader = SlowSheet(sheet)
+        rows = reader.row_iterator()
+        eq_(list(reader.column_iterator(next(rows))), [1, 3, 5])
+        first_row_scans = scans.call_count
+        eq_(list(reader.column_iterator(next(rows))), [6, 8, 10])
+        eq_(scans.call_count, first_row_scans)
+
+    dimensions["C"].hidden = True
+    first_row = next(reader.row_iterator())
+    eq_(list(reader.column_iterator(first_row)), [1, 5])
+
+
 def test_read_only_hidden_sheets_without_sheet_state(monkeypatch):
     # Before openpyxl 3.0.4, read-only worksheets lacked sheet_state.
     from openpyxl.reader.excel import ExcelReader

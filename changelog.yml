@@ -11,14 +11,9 @@ releases:
   - action: Fixed
     details:
     - Look up existing worksheets by case-insensitive title in the mutable Book wrapper.
+    - '`#67`: filter hidden worksheets in read-only mode with openpyxl 2.6.1 through 3.0.3'
   date: tbd
   version: unreleased
-- changes:
-  - action: Fixed
-    details:
-    - '`#67`: filter hidden worksheets in read-only mode with openpyxl 2.6.1 through 3.0.3'
-  date: unreleased
-  version: Unreleased
 - changes:
   - action: Fixed
     details:
