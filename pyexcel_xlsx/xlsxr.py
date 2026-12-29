@@ -66,6 +66,7 @@ class SlowSheet(FastSheet):
         self.xlsx_sheet = sheet
         self._skip_hidden_row_and_column = skip_hidden_row_and_column
         self._keywords = keywords
+        self._hidden_by_column = {}
         self.__merged_cells = {}
         self.max_row = 0
         self.max_column = 0
@@ -83,6 +84,7 @@ class SlowSheet(FastSheet):
         """
         skip hidden rows
         """
+        self._hidden_by_column.clear()
         for row_index, row in enumerate(self.xlsx_sheet.rows, 1):
             if (
                 not self._skip_hidden_row_and_column
@@ -119,6 +121,12 @@ class SlowSheet(FastSheet):
                     yield value
 
     def _is_column_hidden(self, column_index):
+        hidden = self._hidden_by_column
+        if column_index not in hidden:
+            hidden[column_index] = self._lookup_column_hidden(column_index)
+        return hidden[column_index]
+
+    def _lookup_column_hidden(self, column_index):
         dimensions = self.xlsx_sheet.column_dimensions
         letter = openpyxl.utils.get_column_letter(column_index)
         dimension = dimensions.get(letter)
