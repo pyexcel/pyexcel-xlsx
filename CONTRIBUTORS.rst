@@ -1,6 +1,6 @@
 
 
-7 contributors
+9 contributors
 ================================================================================
 
 In alphabetical order:
@@ -11,4 +11,6 @@ In alphabetical order:
 * `Craig Anderson <https://github.com/craiga>`_
 * `John Vandenberg <https://github.com/jayvdb>`_
 * `Mrunmayee Daware <https://github.com/Mrun25>`_
+* `Orxan Mammadov <https://github.com/orxanmammadov>`_
 * `Stephen J. Fuhry <https://github.com/fuhrysteve>`_
+* `zzylos <https://github.com/zzylos>`_
