@@ -16,6 +16,8 @@ unreleased - tbd
 
 #. Look up existing worksheets by case-insensitive title in the mutable Book
    wrapper.
+#. `#67 <https://github.com/pyexcel/pyexcel-xlsx/issues/67>`_: filter hidden
+   worksheets in read-only mode with openpyxl 2.6.1 through 3.0.3
 
 0.6.2 - 27.12.2026
 --------------------------------------------------------------------------------
