@@ -109,3 +109,32 @@ def test_hidden_groups_are_not_rescanned_for_each_row():
     dimensions["C"].hidden = True
     first_row = next(reader.row_iterator())
     eq_(list(reader.column_iterator(first_row)), [1, 5])
+
+
+def test_read_only_hidden_sheets_without_sheet_state(monkeypatch):
+    # Before openpyxl 3.0.4, read-only worksheets lacked sheet_state.
+    from openpyxl.reader.excel import ExcelReader
+
+    read_worksheets = ExcelReader.read_worksheets
+
+    def read_without_state(reader):
+        read_worksheets(reader)
+        assert reader.read_only
+        for sheet in reader.wb:
+            if hasattr(sheet, "sheet_state"):
+                del sheet.sheet_state
+
+    monkeypatch.setattr(ExcelReader, "read_worksheets", read_without_state)
+    path = os.path.join("tests", "fixtures", "hidden_sheets.xlsx")
+    data = get_data(
+        path, skip_hidden_row_and_column=False, library="pyexcel-xlsx"
+    )
+    assert data == {"shown": [["A", "B"]]}
+
+    data = get_data(
+        path,
+        skip_hidden_row_and_column=False,
+        skip_hidden_sheets=False,
+        library="pyexcel-xlsx",
+    )
+    assert data["hidden"] == [["a", "b"]]
