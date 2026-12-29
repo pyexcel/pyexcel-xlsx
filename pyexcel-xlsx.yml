@@ -2,9 +2,9 @@ overrides: "pyexcel.yaml"
 name: "pyexcel-xlsx"
 project: "pyexcel-xlsx"
 nick_name: xlsx
-version: 0.6.2
-current_version: 0.6.2
-release: 0.6.1
+version: 0.6.3
+current_version: 0.6.3
+release: 0.6.3
 file_type: xlsx
 gitignore_language: Python
 is_on_conda: true

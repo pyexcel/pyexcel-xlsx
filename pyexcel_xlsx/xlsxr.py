@@ -11,6 +11,7 @@ Read xlsx file format using openpyxl
 from io import BytesIO
 
 import openpyxl
+from openpyxl.reader.excel import ExcelReader
 from pyexcel_io.plugin_api import ISheet, IReader, NamedContent
 
 
@@ -66,6 +67,7 @@ class SlowSheet(FastSheet):
         self.xlsx_sheet = sheet
         self._skip_hidden_row_and_column = skip_hidden_row_and_column
         self._keywords = keywords
+        self._hidden_by_column = {}
         self.__merged_cells = {}
         self.max_row = 0
         self.max_column = 0
@@ -83,6 +85,7 @@ class SlowSheet(FastSheet):
         """
         skip hidden rows
         """
+        self._hidden_by_column.clear()
         for row_index, row in enumerate(self.xlsx_sheet.rows, 1):
             if (
                 not self._skip_hidden_row_and_column
@@ -119,6 +122,12 @@ class SlowSheet(FastSheet):
                     yield value
 
     def _is_column_hidden(self, column_index):
+        hidden = self._hidden_by_column
+        if column_index not in hidden:
+            hidden[column_index] = self._lookup_column_hidden(column_index)
+        return hidden[column_index]
+
+    def _lookup_column_hidden(self, column_index):
         dimensions = self.xlsx_sheet.column_dimensions
         letter = openpyxl.utils.get_column_letter(column_index)
         dimension = dimensions.get(letter)
@@ -187,15 +196,23 @@ class XLSXBook(IReader):
         data_only_flag = True
         if self.detect_merged_cells:
             data_only_flag = False
-        self.xlsx_book = openpyxl.load_workbook(
-            filename=file_alike_object,
+        reader = ExcelReader(
+            file_alike_object,
             data_only=data_only_flag,
             read_only=read_only_flag,
         )
+        reader.read()
+        self.xlsx_book = reader.wb
+        states = None
         self.content_array = []
         for sheet_name, sheet in zip(
             self.xlsx_book.sheetnames, self.xlsx_book
         ):
+            # openpyxl < 3.0.4 omits sheet_state on read-only worksheets.
+            if self.skip_hidden_sheets and not hasattr(sheet, "sheet_state"):
+                if states is None:
+                    states = {s.name: s.state for s in reader.parser.sheets}
+                sheet.sheet_state = states[sheet.title]
             if self.skip_hidden_sheets and sheet.sheet_state == "hidden":
                 continue
             self.content_array.append(NamedContent(sheet_name, sheet))

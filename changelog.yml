@@ -2,6 +2,16 @@ name: pyexcel-xlsx
 organisation: pyexcel
 releases:
 - changes:
+  - action: Updated
+    details:
+    - Reuse column visibility across rows when reading sheets with hidden column groups.
+    - Look up existing worksheets by case-insensitive title in the mutable Book wrapper.
+  - action: Fixed
+    details:
+    - '`#67`: filter hidden worksheets in read-only mode with openpyxl 2.6.1 through 3.0.3'
+  date: 29.12.2026
+  version: 0.6.3
+- changes:
   - action: Fixed
     details:
     - Preserve worksheet names that differ only in case from the default title.
