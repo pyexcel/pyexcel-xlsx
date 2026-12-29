@@ -1,8 +1,10 @@
 import os
 from io import BytesIO
+from unittest.mock import patch
 
 from openpyxl import Workbook
 from pyexcel_xlsx import get_data
+from pyexcel_xlsx.xlsxr import SlowSheet
 
 from .nose_tools import eq_
 

@@ -1,6 +1,22 @@
 Change log
 ================================================================================
 
+unreleased - tbd
+--------------------------------------------------------------------------------
+
+**Updated**
+
+#. Reuse column visibility across rows when reading sheets with hidden column
+   groups.
+
+unreleased - tbd
+--------------------------------------------------------------------------------
+
+**Fixed**
+
+#. Look up existing worksheets by case-insensitive title in the mutable Book
+   wrapper.
+
 0.6.2 - 27.12.2026
 --------------------------------------------------------------------------------
 
