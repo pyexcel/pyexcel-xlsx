@@ -11,6 +11,7 @@ Read xlsx file format using openpyxl
 from io import BytesIO
 
 import openpyxl
+from openpyxl.reader.excel import ExcelReader
 from pyexcel_io.plugin_api import ISheet, IReader, NamedContent
 
 
@@ -187,15 +188,23 @@ class XLSXBook(IReader):
         data_only_flag = True
         if self.detect_merged_cells:
             data_only_flag = False
-        self.xlsx_book = openpyxl.load_workbook(
-            filename=file_alike_object,
+        reader = ExcelReader(
+            file_alike_object,
             data_only=data_only_flag,
             read_only=read_only_flag,
         )
+        reader.read()
+        self.xlsx_book = reader.wb
+        states = None
         self.content_array = []
         for sheet_name, sheet in zip(
             self.xlsx_book.sheetnames, self.xlsx_book
         ):
+            # openpyxl < 3.0.4 omits sheet_state on read-only worksheets.
+            if self.skip_hidden_sheets and not hasattr(sheet, "sheet_state"):
+                if states is None:
+                    states = {s.name: s.state for s in reader.parser.sheets}
+                sheet.sheet_state = states[sheet.title]
             if self.skip_hidden_sheets and sheet.sheet_state == "hidden":
                 continue
             self.content_array.append(NamedContent(sheet_name, sheet))
