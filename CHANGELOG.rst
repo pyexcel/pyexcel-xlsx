@@ -1,21 +1,18 @@
 Change log
 ================================================================================
 
-unreleased - tbd
+0.6.3 - 29.12.2026
 --------------------------------------------------------------------------------
 
 **Updated**
 
 #. Reuse column visibility across rows when reading sheets with hidden column
    groups.
-
-unreleased - tbd
---------------------------------------------------------------------------------
+#. Look up existing worksheets by case-insensitive title in the mutable Book
+   wrapper.
 
 **Fixed**
 
-#. Look up existing worksheets by case-insensitive title in the mutable Book
-   wrapper.
 #. `#67 <https://github.com/pyexcel/pyexcel-xlsx/issues/67>`_: filter hidden
    worksheets in read-only mode with openpyxl 2.6.1 through 3.0.3
 
