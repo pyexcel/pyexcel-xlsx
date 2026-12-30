@@ -4,6 +4,12 @@ releases:
 - changes:
   - action: Updated
     details:
+    - Keep the value of merged cells when their first row or column is hidden.
+  date: tbd
+  version: unreleased
+- changes:
+  - action: Updated
+    details:
     - Reuse column visibility across rows when reading sheets with hidden column groups.
     - Look up existing worksheets by case-insensitive title in the mutable Book wrapper.
   - action: Fixed
