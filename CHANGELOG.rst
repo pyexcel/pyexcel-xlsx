@@ -7,6 +7,8 @@ unreleased - tbd
 **Updated**
 
 #. Keep the value of merged cells when their first row or column is hidden.
+#. Write dates and times with a time zone as local ones, like the XLS and ODS
+   writers, instead of raising TypeError.
 
 0.6.3 - 29.12.2026
 --------------------------------------------------------------------------------
