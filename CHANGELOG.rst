@@ -10,6 +10,10 @@ unreleased - tbd
 #. Write dates and times with a time zone as local ones, like the XLS and ODS
    writers, instead of raising TypeError.
 
+**Fixed**
+
+#. Read formulas as their values when detect_merged_cells is on, as without it.
+
 0.6.3 - 29.12.2026
 --------------------------------------------------------------------------------
 
