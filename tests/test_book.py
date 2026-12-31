@@ -15,7 +15,7 @@ def test_book():
     book.save(test_file)
     book.close()
 
-    data = get_data(test_file)
+    data = get_data(test_file, library="pyexcel-xlsx")
     eq_(data["Sheet2"], [["Test"]])
     os.unlink(test_file)
 
@@ -28,7 +28,7 @@ def test_create_new_sheet():
     book.save(test_file)
     book.close()
 
-    data = get_data(test_file)
+    data = get_data(test_file, library="pyexcel-xlsx")
     eq_(data["alien"], [["Test"]])
     os.unlink(test_file)
 
@@ -42,7 +42,7 @@ def test_create_append_new_data():
     book.save(test_file)
     book.close()
 
-    data = get_data(test_file)
+    data = get_data(test_file, library="pyexcel-xlsx")
     eq_(data["alien"], [[1, 2, 3], [3, 4, 5]])
     os.unlink(test_file)
 

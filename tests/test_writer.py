@@ -29,7 +29,7 @@ class TestNativeXLSXWriter(TestCase):
         writer = Writer(self.testfile, "xlsx")
         writer.write(self.content)
         writer.close()
-        content = get_data(self.testfile)
+        content = get_data(self.testfile, library="pyexcel-xlsx")
         for key in content.keys():
             content[key] = list(content[key])
         assert content == self.content
