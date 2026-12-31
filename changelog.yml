@@ -6,11 +6,9 @@ releases:
     details:
     - Keep the value of merged cells when their first row or column is hidden.
     - Write dates and times with a time zone as local ones, like the XLS and ODS writers, instead of raising TypeError.
-  - action: Fixed
-    details:
     - Read formulas as their values when detect_merged_cells is on, as without it.
-  date: tbd
-  version: unreleased
+  date: 31.12.2026
+  version: 0.6.4
 - changes:
   - action: Updated
     details:
