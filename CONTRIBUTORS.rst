@@ -1,6 +1,6 @@
 
 
-10 contributors
+14 contributors
 ================================================================================
 
 In alphabetical order:
@@ -11,7 +11,11 @@ In alphabetical order:
 * `Chun-Sheng, Li <https://github.com/peter279k>`_
 * `Craig Anderson <https://github.com/craiga>`_
 * `John Vandenberg <https://github.com/jayvdb>`_
+* `Leo Fernández <https://github.com/leofdezzz>`_
 * `Mrunmayee Daware <https://github.com/Mrun25>`_
+* `Muhammad Usama <https://github.com/MUHAMMADUSAMA64874>`_
 * `Orxan Mammadov <https://github.com/orxanmammadov>`_
+* `resenorlando <https://github.com/resenorlando>`_
+* `ScrolListry <https://github.com/ScrolListry>`_
 * `Stephen J. Fuhry <https://github.com/fuhrysteve>`_
 * `zzylos <https://github.com/zzylos>`_

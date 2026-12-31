@@ -75,6 +75,11 @@ class SlowSheet(FastSheet):
         self.__sheet_max_column = sheet.max_column
         for ranges in list(sheet.merged_cells.ranges)[:]:
             merged_cells = MergedCell(ranges)
+            # the first cell holds the value, but it can be in a hidden row or
+            # column that is never read
+            merged_cells.value = sheet.cell(
+                ranges.min_row, ranges.min_col
+            ).value
             merged_cells.register_cells(self.__merged_cells)
             if self.max_row < merged_cells.bottom_row():
                 self.max_row = merged_cells.bottom_row()
@@ -193,12 +198,9 @@ class XLSXBook(IReader):
         read_only_flag = True
         if self.skip_hidden_row_and_column or self.detect_merged_cells:
             read_only_flag = False
-        data_only_flag = True
-        if self.detect_merged_cells:
-            data_only_flag = False
         reader = ExcelReader(
             file_alike_object,
-            data_only=data_only_flag,
+            data_only=True,
             read_only=read_only_flag,
         )
         reader.read()

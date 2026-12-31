@@ -8,9 +8,20 @@ Write xlsx file format using openpyxl
 :license: New BSD License
 """
 
+import datetime
+
 import openpyxl
 from pyexcel_io import constants
 from pyexcel_io.plugin_api import IWriter, ISheetWriter
+
+
+def _drop_timezone(cell):
+    """
+    Excel has no time zones, so keep the local date and time
+    """
+    if isinstance(cell, (datetime.datetime, datetime.time)) and cell.tzinfo:
+        return cell.replace(tzinfo=None)
+    return cell
 
 
 class XLSXSheetWriter(ISheetWriter):
@@ -26,7 +37,7 @@ class XLSXSheetWriter(ISheetWriter):
         """
         write a row into the file
         """
-        self._xlsx_sheet.append(array)
+        self._xlsx_sheet.append([_drop_timezone(cell) for cell in array])
 
     def close(self):
         pass

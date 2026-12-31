@@ -40,3 +40,39 @@ def test_merged_cells_respect_hidden_filter_option(
             ["merged", "merged", "visible"],
             ["merged", "merged", "hidden row"],
         ]
+
+
+@pytest.mark.parametrize("detect_merged_cells", [False, True])
+@pytest.mark.parametrize(
+    "hidden, expected",
+    [
+        ("row", [["Plant", "Item"], ["Pune", "Nut"], ["Pune", "Gear"]]),
+        ("column", [["Item"], ["Bolt"], ["Nut"], ["Gear"], ["Total"]]),
+    ],
+)
+def test_merged_value_survives_a_hidden_first_cell(
+    detect_merged_cells, hidden, expected
+):
+    workbook = Workbook()
+    sheet = workbook.active
+    for row in [["Plant", "Item"], ["Pune", "Bolt"], [None, "Nut"]]:
+        sheet.append(row)
+    sheet.append([None, "Gear"])
+    sheet.merge_cells("A2:A4")
+    if hidden == "row":
+        sheet.row_dimensions[2].hidden = True
+    else:
+        sheet["A5"] = "Total"
+        sheet.merge_cells("A5:B5")
+        sheet.column_dimensions["A"].hidden = True
+    stream = BytesIO()
+    workbook.save(stream)
+    stream.seek(0)
+
+    data = get_data(
+        stream,
+        detect_merged_cells=detect_merged_cells,
+        library="pyexcel-xlsx",
+    )
+
+    assert data["Sheet"] == expected
