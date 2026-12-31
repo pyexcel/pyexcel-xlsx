@@ -1,6 +1,6 @@
 
 
-12 contributors
+13 contributors
 ================================================================================
 
 In alphabetical order:
@@ -11,6 +11,7 @@ In alphabetical order:
 * `Chun-Sheng, Li <https://github.com/peter279k>`_
 * `Craig Anderson <https://github.com/craiga>`_
 * `John Vandenberg <https://github.com/jayvdb>`_
+* `Leo Fernández <https://github.com/leofdezzz>`_
 * `Mrunmayee Daware <https://github.com/Mrun25>`_
 * `Muhammad Usama <https://github.com/MUHAMMADUSAMA64874>`_
 * `Orxan Mammadov <https://github.com/orxanmammadov>`_
