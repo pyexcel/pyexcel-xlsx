@@ -1,6 +1,16 @@
 Change log
 ================================================================================
 
+0.6.5 - 31.12.2026
+--------------------------------------------------------------------------------
+
+**Updated**
+
+#. Preserve False and zero when expanding merged XLSX cells - `#61
+   <https://github.com/pyexcel/pyexcel-xlsx/issues/61>`_
+#. Fix XLSX reader file handle cleanup - `#74
+   <https://github.com/pyexcel/pyexcel-xlsx/issues/74>`_
+
 0.6.4 - 31.12.2026
 --------------------------------------------------------------------------------
 

@@ -8,7 +8,9 @@ Read xlsx file format using openpyxl
 :license: New BSD License
 """
 
+import os
 from io import BytesIO
+from contextlib import ExitStack
 
 import openpyxl
 from openpyxl.reader.excel import ExcelReader
@@ -151,7 +153,7 @@ class SlowSheet(FastSheet):
         if self.__merged_cells:
             merged_cell = self.__merged_cells.get("%s-%s" % (row, column))
             if merged_cell:
-                if merged_cell.value:
+                if merged_cell.value is not None:
                     ret = merged_cell.value
                 else:
                     merged_cell.value = value
@@ -176,7 +178,16 @@ class XLSXBook(IReader):
         self.skip_hidden_row_and_column = skip_hidden_row_and_column
         self.detect_merged_cells = detect_merged_cells
         self.keywords = keywords
-        self._load_the_excel_file(file_alike_object)
+        self._resources = ExitStack()
+        if isinstance(file_alike_object, (str, bytes, os.PathLike)):
+            file_alike_object = self._resources.enter_context(
+                open(file_alike_object, "rb")
+            )
+        try:
+            self._load_the_excel_file(file_alike_object)
+        except BaseException:
+            self._resources.close()
+            raise
 
     def read_sheet(self, sheet_index):
         native_sheet = self.content_array[sheet_index].payload
@@ -191,8 +202,12 @@ class XLSXBook(IReader):
         return sheet
 
     def close(self):
-        self.xlsx_book.close()
-        self.xlsx_book = None
+        try:
+            if self.xlsx_book is not None:
+                self.xlsx_book.close()
+        finally:
+            self.xlsx_book = None
+            self._resources.close()
 
     def _load_the_excel_file(self, file_alike_object):
         read_only_flag = True

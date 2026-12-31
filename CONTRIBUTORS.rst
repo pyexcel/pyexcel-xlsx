@@ -1,6 +1,6 @@
 
 
-14 contributors
+15 contributors
 ================================================================================
 
 In alphabetical order:
@@ -15,6 +15,7 @@ In alphabetical order:
 * `Mrunmayee Daware <https://github.com/Mrun25>`_
 * `Muhammad Usama <https://github.com/MUHAMMADUSAMA64874>`_
 * `Orxan Mammadov <https://github.com/orxanmammadov>`_
+* `Rami Abdelrazzaq <https://github.com/RamiNoodle733>`_
 * `resenorlando <https://github.com/resenorlando>`_
 * `ScrolListry <https://github.com/ScrolListry>`_
 * `Stephen J. Fuhry <https://github.com/fuhrysteve>`_
