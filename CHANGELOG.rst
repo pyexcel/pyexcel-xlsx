@@ -11,10 +11,6 @@ Change log
    writers, instead of raising TypeError.
 #. Read formulas as their values when detect_merged_cells is on, as without it.
 
-**Fixed**
-
-#. Read formulas as their values when detect_merged_cells is on, as without it.
-
 0.6.3 - 29.12.2026
 --------------------------------------------------------------------------------
 
