@@ -198,12 +198,9 @@ class XLSXBook(IReader):
         read_only_flag = True
         if self.skip_hidden_row_and_column or self.detect_merged_cells:
             read_only_flag = False
-        data_only_flag = True
-        if self.detect_merged_cells:
-            data_only_flag = False
         reader = ExcelReader(
             file_alike_object,
-            data_only=data_only_flag,
+            data_only=True,
             read_only=read_only_flag,
         )
         reader.read()

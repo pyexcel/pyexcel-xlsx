@@ -17,6 +17,22 @@ def test_merged_cells():
     eq_(data["Sheet1"], expected)
 
 
+def test_formulas_are_read_as_values_with_merged_cells():
+    # the last column has formulas: =ROUND(C1*D1/360*(B1-A1),2)
+    file_name = get_fixture("test8.xlsx")
+    options = {"library": "pyexcel-xlsx"}
+    expected = get_data(file_name, **options)
+    eq_(round(expected["CNY"][0][4], 2), 13.89)
+    for skip_hidden in (True, False):
+        data = get_data(
+            file_name,
+            detect_merged_cells=True,
+            skip_hidden_row_and_column=skip_hidden,
+            **options
+        )
+        eq_(data["CNY"], expected["CNY"])
+
+
 def test_complex_merged_cells():
     data = get_data(
         get_fixture("complex-merged-cells-sheet.xlsx"),
