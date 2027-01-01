@@ -1,5 +1,6 @@
 import os
 
+import pytest
 from openpyxl import Workbook, load_workbook
 from pyexcel_xlsx import get_data
 from pyexcel_xlsx.book import Book
@@ -66,5 +67,30 @@ def test_existing_sheet_lookup_ignores_title_case(tmp_path):
     try:
         assert result.sheetnames == ["Sales"]
         assert result["Sales"]["B1"].value == 11
+    finally:
+        result.close()
+
+
+def test_delete_existing_sheet_ignores_title_case(tmp_path):
+    path = tmp_path / "case-delete.xlsx"
+    original = Workbook()
+    original.active.title = "Sales"
+    original.create_sheet("Keep")
+    original.save(path)
+    original.close()
+
+    book = Book(path)
+    try:
+        del book["sales"]
+        with pytest.raises(KeyError):
+            del book["missing"]
+        assert book.xlsx_book.sheetnames == ["Keep"]
+        book.save(path)
+    finally:
+        book.close()
+
+    result = load_workbook(path)
+    try:
+        assert result.sheetnames == ["Keep"]
     finally:
         result.close()
