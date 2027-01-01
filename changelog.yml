@@ -2,6 +2,12 @@ name: pyexcel-xlsx
 organisation: pyexcel
 releases:
 - changes:
+  - action: updated
+    details:
+    - Match existing worksheet titles case-insensitively when deleting a sheet from Book, just like lookup.
+  date: tbd
+  version: 0.6.6
+- changes:
   - action: Updated
     details:
     - "Preserve False and zero when expanding merged XLSX cells - `#61`"

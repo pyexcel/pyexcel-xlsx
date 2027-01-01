@@ -37,13 +37,21 @@ class Book(object):
     def close(self):
         self.xlsx_book.close()
 
-    def __getitem__(self, key):
+    def _find_sheet(self, key):
         # Excel sheet titles are case-insensitive, but openpyxl lookup is not.
         lookup = key.lower()
         for title in self.xlsx_book.sheetnames:
             if title.lower() == lookup:
-                return Sheet(self.xlsx_book[title])
-        return Sheet(self.xlsx_book.create_sheet(key))
+                return self.xlsx_book[title]
+
+    def __getitem__(self, key):
+        sheet = self._find_sheet(key)
+        if sheet is None:
+            sheet = self.xlsx_book.create_sheet(key)
+        return Sheet(sheet)
 
     def __delitem__(self, other):
-        self.xlsx_book.remove(self.xlsx_book[other])
+        sheet = self._find_sheet(other) if isinstance(other, str) else None
+        if sheet is None:
+            raise KeyError("Worksheet {0} does not exist.".format(other))
+        self.xlsx_book.remove(sheet)
