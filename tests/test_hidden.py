@@ -103,12 +103,14 @@ def test_hidden_groups_are_not_rescanned_for_each_row():
         rows = reader.row_iterator()
         eq_(list(reader.column_iterator(next(rows))), [1, 3, 5])
         first_row_scans = scans.call_count
+        assert first_row_scans <= 1
         eq_(list(reader.column_iterator(next(rows))), [6, 8, 10])
         eq_(scans.call_count, first_row_scans)
 
     dimensions["C"].hidden = True
+    dimensions["B"].max = 3
     first_row = next(reader.row_iterator())
-    eq_(list(reader.column_iterator(first_row)), [1, 5])
+    eq_(list(reader.column_iterator(first_row)), [1, 4, 5])
 
 
 def test_read_only_hidden_sheets_without_sheet_state(monkeypatch):
