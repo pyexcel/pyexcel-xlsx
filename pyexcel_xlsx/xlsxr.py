@@ -10,6 +10,7 @@ Read xlsx file format using openpyxl
 
 import os
 from io import BytesIO
+from bisect import bisect_left, bisect_right
 from contextlib import ExitStack
 
 import openpyxl
@@ -70,6 +71,7 @@ class SlowSheet(FastSheet):
         self._skip_hidden_row_and_column = skip_hidden_row_and_column
         self._keywords = keywords
         self._hidden_by_column = {}
+        self._hidden_groups = None
         self.__merged_cells = {}
         self.max_row = 0
         self.max_column = 0
@@ -93,6 +95,7 @@ class SlowSheet(FastSheet):
         skip hidden rows
         """
         self._hidden_by_column.clear()
+        self._hidden_groups = None
         for row_index, row in enumerate(self.xlsx_sheet.rows, 1):
             if (
                 not self._skip_hidden_row_and_column
@@ -140,12 +143,23 @@ class SlowSheet(FastSheet):
         dimension = dimensions.get(letter)
         if dimension is not None:
             return dimension.hidden
-        return any(
-            dimension.hidden
-            and dimension.min is not None
-            and dimension.max is not None
-            and dimension.min <= column_index <= dimension.max
-            for dimension in dimensions.values()
+        if self._hidden_groups is None:
+            starts, ends = [], []
+            for group in dimensions.values():
+                if (
+                    group.hidden
+                    and group.min is not None
+                    and group.max is not None
+                    and group.min <= group.max
+                ):
+                    starts.append(group.min)
+                    ends.append(group.max)
+            self._hidden_groups = sorted(starts), sorted(ends)
+        starts, ends = self._hidden_groups
+        # A group covers this column if more groups have started than
+        # ended strictly before it. This also handles overlapping groups.
+        return bisect_right(starts, column_index) > bisect_left(
+            ends, column_index
         )
 
     def _merged_cells(self, row, column, value):

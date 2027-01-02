@@ -4,6 +4,12 @@ releases:
 - changes:
   - action: Updated
     details:
+    - Index hidden column groups once per worksheet iteration when reading wide sheets.
+  date: tbd
+  version: unreleased
+- changes:
+  - action: Updated
+    details:
     - "Preserve False and zero when expanding merged XLSX cells - `#61`"
     - "Fix XLSX reader file handle cleanup - `#74`"
   date: 31.12.2026
